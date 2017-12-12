@@ -23,7 +23,10 @@ For most operations the qsub command is used to submit a script which will be ru
 #PBS -e std.err             ### redirect stderr to this file
 #PBS -o std.out             ### redirect stdout to this file
 #PBS -A project_code        ### specify project code
+#PBS -j oe                  ### Joins standard output and standard error
+#PBS -t 1-10                ### define array jobs (in this case will run 10 jobs), use $PBS_ARRAYID to get access to the array index
 ```
+If you want to check stdout and stderr in real time, do ```qsub -k oe``` when submitting the job
 
 # Storage
 
