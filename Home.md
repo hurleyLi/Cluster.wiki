@@ -14,15 +14,15 @@ For most operations the qsub command is used to submit a script which will be ru
 ```
 #!/bin/bash
 
-#$ -N job_name
-#$ -I ppn=[count] ### specify number of cores requested (default is 1?)
-#$ -I mem=2048mb  ### specify amount of memory (default is ?)
-#$ -q analysis    ### specify queue
-#$ -V             ### export your current environment parameters to the job
-#$ -d             ### change the working directory ()
-#$ -e ~/std.err   ### redirect stderr to this file
-#$ -o ~/std.out   ### redirect stdout to this file
-#$ -t 1-10        ### define array jobs (in this case will run 10 jobs), use $SGE_TASK_ID to get access to the array index
+#PBS -N job_name            ### specify job name
+#PBS -l nodes=1:ppn=1       ### specify number of nodes and cores requested (default is 1?)
+#PBS -l mem=2048mb          ### specify amount of memory (default is ?)
+#PBS -q analysis            ### specify queue
+#PBS -V                     ### export your current environment parameters to the job
+#PBS -d directory           ### change the working directory
+#PBS -e std.err             ### redirect stderr to this file
+#PBS -o std.out             ### redirect stdout to this file
+#PBS -A project_code        ### specify project code
 ```
 
 # Storage
