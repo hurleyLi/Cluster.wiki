@@ -3,7 +3,7 @@ The purpose of this wiki is to collect information for using cluster.
 # Overview
 This information needs confirmation, and more information may be collected in the future
 * 4 head node: sug-login1 ~ sug-login4, each has 4 cores, 8G memory
-* 1 head node: sug-app1, 4 cores, 16G memory, can be only accessed through sug-login1 (ssh sug-app1 within sug-login1)
+* 2 head node (more memory): sug-app1 ~ sug-app2, 4 cores, 16G memory, can be only accessed through login node (e.g. ssh sug-app1 within sug-login1)
 * x compute node (not sure): each has 24 cores and ~200G memory
 
 # Queues
