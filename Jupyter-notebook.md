@@ -45,7 +45,9 @@ Replacing 7700 and username with your own port number and username. The login no
 # Launch NB from app node (example)
 1. From sug-login1 to log on to app node `ssh sug-app1`
 2. Create a `screen` to launch NB `jupyter-notebook`, this gives you the NB url
-3. Create another `screen` `Ctrl+a c` to setup reverse tunnel `ssh -NR 7700:localhost:7700 sug-login1` (has to be the same login node where you ssh to app1)
+3. Create another `screen` `Ctrl+a c` to setup reverse tunnel `ssh -NR 7700:localhost:7700 sug-login1` (has to be the same login node where as in step 5 below)
 4. Detach `Ctrl+a d`
 5. From your Mac, setup forward tunnel `ssh -NL 7700:localhost:7700 username@sug-login1.hgsc.bcm.edu`
 6. Now you can access your NB at https://localhost:7700
+
+# Launch NB from compute node
