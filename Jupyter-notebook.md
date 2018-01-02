@@ -42,12 +42,10 @@ Replacing 7700 and username with your own port number and username. The login no
 3. Now you can access your NB at https://localhost:7700 (replacing 7700 with your own port number). Note that you need to use **https** and a password to access your notebooks over the web.
 4. An alternative way is to launch your login node with `ssh -L 7700:localhost:7700 username@sug-login1.hgsc.bcm.edu` (without -N) and directly launch NB from there, if you are sure your port is not occupied.
 
-# Launch NB from app node (example)
-1. From sug-login1 to log on to app node `ssh sug-app1`
+# Launch NB from app / compute node (example)
+1. From sug-login1 to log on to app node `ssh sug-app1`, or submit an interactive job `qsub -I`
 2. Create a `screen` to launch NB `jupyter-notebook`, this gives you the NB url
 3. Create another `screen` `Ctrl+a c` to setup reverse tunnel `ssh -NR 7700:localhost:7700 sug-login1` (has to be the same login node where as in step 5 below)
 4. Detach `Ctrl+a d`
 5. From your Mac, setup forward tunnel `ssh -NL 7700:localhost:7700 username@sug-login1.hgsc.bcm.edu`
 6. Now you can access your NB at https://localhost:7700
-
-# Launch NB from compute node
