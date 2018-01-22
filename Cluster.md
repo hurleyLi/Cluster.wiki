@@ -27,6 +27,7 @@ For most operations the qsub command is used to submit a script which will be ru
 #PBS -t 1-10                ### define array jobs (in this case will run 10 jobs), use $PBS_ARRAYID to get access to the array index
 ```
 If you want to check stdout and stderr in real time, do ```qsub -k oe``` when submitting the job
+To submit interactive job, do ```qsub -I```
 
 # Storage
 
