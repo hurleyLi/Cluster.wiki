@@ -43,8 +43,8 @@ Replacing 7700 and username with your own port number and username. The login no
 4. An alternative way is to launch your login node with `ssh -L 7700:localhost:7700 username@sug-login1.hgsc.bcm.edu` (without -N) and directly launch NB from there, if you are sure your port is not occupied.
 
 # Launch NB from app / compute node (example)
-1. From sug-login1 to log on to app node `ssh sug-app1`, or submit an interactive job `qsub -I`
-2. Create a `screen` to launch NB `jupyter-notebook`, this gives you the NB url
+1. From sug-login1 to log on to app node `ssh sug-app1`, or submit an interactive job from login node `qsub -I` (a little trick: if you want to keep the interactive job alive, you have to use `tmux` to create a session on the login node before submitting job. You can't use `screen`, because you need to use `screen` inside the compute node)
+2. Within app / compute node, create a `screen` to launch NB `jupyter-notebook`, this gives you the NB url
 3. Create another `screen` `Ctrl+a c` to setup reverse tunnel `ssh -NR 7700:localhost:7700 sug-login1` (has to be the same login node where as in step 5 below)
 4. Detach `Ctrl+a d`
 5. From your Mac, setup forward tunnel `ssh -NL 7700:localhost:7700 username@sug-login1.hgsc.bcm.edu`
