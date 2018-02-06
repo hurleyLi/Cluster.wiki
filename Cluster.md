@@ -3,8 +3,8 @@ The purpose of this wiki is to collect information for using cluster.
 # Overview
 This information needs confirmation, and more information may be collected in the future
 * 4 head node: sug-login1 ~ sug-login4, each has 4 cores, 8G memory
-* 2 head node (more memory): sug-app1 ~ sug-app2, 4 cores, 16G memory, can be only accessed through login node (e.g. ssh sug-app1 within sug-login1)
-* x compute node (not sure): each has 24 cores and ~200G memory
+* 2 head node (more memory): sug-app1: 8 cores, 32G memory; sug-app2: 4 cores, 16G memory. Can be only accessed through login node (e.g. ssh sug-app1 within sug-login1)
+* x compute node (not sure): each has 24 cores and ~188G memory
 
 # Queues
 There're different queues on the cluster, but I think we're only allowed to run on the _analysis_ queue? You may check the queue status using ```qstat -Q```
