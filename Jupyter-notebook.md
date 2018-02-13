@@ -4,6 +4,7 @@ Instructions for launching Jupyter notebook (NB) from cluster. It's not recommen
 * Your Mac can only directly connect to the login nodes, but not app or compute node.
 * If you want to launch NB from app nodes or computes nodes, you have to setup connections between your Mac and the login node (forward tunnel), as well as between the login node and the app/compute node (reverse tunnel).
 * Use `screen` or `tmux` when you launch `jupyter-notebook`, so that your sessions won't get lost.
+* **!!IMPORTANT!! Don't forget to kill your screen session before you kill your job, otherwise it'll become a zombie process. **
 * Recommend to setup your own port number, so that you don't have to check whether the default port (8888) is available, as well as SSL credentials (see below).
 
 # Setups
