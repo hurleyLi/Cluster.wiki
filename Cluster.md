@@ -29,5 +29,14 @@ For most operations the qsub command is used to submit a script which will be ru
 If you want to check stdout and stderr in real time, do ```qsub -k oe``` when submitting the job
 To submit interactive job, do ```qsub -I```
 
+You can use array id to get certain lines from a file. e.g.
+```
+line=`sed -n "${PBS_ARRAYID}p" metadata.txt`
+arr=($line)
+field1=${arr[0]}
+field2=${arr[1]}
+field3=${arr[2]}
+```
+
 # Storage
 
