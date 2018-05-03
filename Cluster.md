@@ -44,8 +44,10 @@ Step1: create keys at local computer
 $ ssh-keygen
 ```
 
-Step2: `scp` the generated public key from id_dsa.pub to remote server folder: ~/.ssh/
-
+Step2: `scp` the generated public key from id_dsa.pub to remote server folder: ~/.ssh/, for instance
+```
+scp id_rsa.pub username@sug-login1.hgsc.bcm.edu:/users/username/.ssh/
+```
 You can rename it if id_dsa.pub already exist
 
 Step3: In remote server ~/.ssh, add the new public key to the file authorized_keys
