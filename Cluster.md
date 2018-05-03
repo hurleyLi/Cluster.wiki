@@ -39,15 +39,16 @@ field3=${arr[2]}
 ```
 
 # Use ssh key to log in server
-### Step1: create keys at local computer
+Step1: create keys at local computer
 ```
 $ ssh-keygen
 ```
 
-### Step2: scp the generated public key from id_dsa.pub to remote server folder: ~/.ssh/
+Step2: `scp` the generated public key from id_dsa.pub to remote server folder: ~/.ssh/
+
 You can rename it if id_dsa.pub already exist
 
-### Step3: In remote server ~/.ssh, add the new public key to the file authorized_keys
+Step3: In remote server ~/.ssh, add the new public key to the file authorized_keys
 ```
 $ cat id_dsa.pub >> authorized_keys
 ```
