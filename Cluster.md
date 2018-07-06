@@ -56,4 +56,35 @@ $ cat id_dsa.pub >> authorized_keys
 ```
 Then you can remove id_dsa.pub
 
+Once you have a key, it would be super easy to e.g. login, upload, or download files using alias, for example (change _username_):
+```
+alias log1="ssh username@sug-login1.hgsc.bcm.edu"
+alias up="bash ~/.up.sh"
+alias down="bash ~/.down.sh"
+
+##########################
+
+$cat ~/.up.sh
+if [ -z $2 ]; then
+    echo "up source destination"
+    exit 1
+fi
+scp -r $1 username@sug-login1.hgsc.bcm.edu:/users/username/$2
+
+###########################
+
+$cat ~/.down.sh
+if [ -z $1 ];then
+    echo "down source destination"
+    exit 1
+fi
+if [ -z $2 ]; then
+    dest="."
+else
+    dest=$2
+fi
+scp -r username@sug-login1.hgsc.bcm.edu:/users/username/$1 $dest
+```
+
+
 
