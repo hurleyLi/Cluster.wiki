@@ -25,7 +25,7 @@ Verify password:
 Out[2]: 'sha1:14488ced102d:c675686a6f3ff455a355cfc2a6faa75683744a89'
 ```
 * Open the jupyter config file (~/.jupyter/jupyter_notebook_config.py), and make the following changes:
-1. `c.NotebookApp.ip = '*'`.
+1. `c.NotebookApp.ip = '0.0.0.0'`.
 2. `c.NotebookApp.port = 7700` (replacing 7700 with a new, unused port number).
 3. `c.NotebookApp.open_browser = False`.
 4. `c.NotebookApp.password = u'sha1:14488ced102d:c675686a6f3ff455a355cfc2a6faa75683744a89'` (replacing with your hash from above).
