@@ -1,13 +1,12 @@
-Instructions for launching Jupyter notebook (NB) from cluster. Generally NB should be launched from compute nodes. These instructions is for Mac users.
+Instructions for launching Jupyter notebook (NB) from cluster. NB should be launched from compute nodes. These instructions is for Mac users.
 
 # Some basic concepts
-* Your Mac can only directly connect to the login nodes, but not app or compute node.
+* Your Mac can only directly connect to the login nodes, but not compute node.
 * If you want to launch NB from computes nodes, you have to setup connections between your Mac and the login node (forward tunnel), as well as between the login node and the compute node (reverse tunnel).
-* Use `screen` when you launch `jupyter-notebook`, so that your sessions won't get lost.
-* **!!IMPORTANT!! Don't forget to kill your screen session before you kill your job, otherwise it'll become a zombie process. **
 * Please setup your own port number, as well as SSL credentials (see below).
 
 # Setups
+* [Install Jupyter](https://jupyter.org/install)
 * Start by creating a jupyter config file (~/.jupyter/jupyter_notebook_config.py) if one doesn't already exist using:
 ```
 jupyter notebook --generate-config
@@ -33,11 +32,11 @@ Out[2]: 'sha1:14488ced102d:c675686a6f3ff455a355cfc2a6faa75683744a89'
 6. `c.NotebookApp.keyfile = u'/users/<username>/.jupyter/mycert.key'` (__replacing username with your username__).
 
 
-# Launch NB from app / compute node (example)
-1. From sug-login1 to log on to app node `ssh sug-app1`, or submit an interactive job from login node `qsub -I` (Note: if you want to keep the interactive job alive, you have to use `tmux` to create a session on the login node before submitting job. You can't use `screen`, because you'll need `screen` inside the compute node)
+# Launch NB from compute node (example)
+1. From sug-login1, submit an interactive job `qsub -I -q <your queue>` (Note: if you want to keep the interactive job alive, you have to use `tmux` to create a session on the login node before submitting job. You can't use `screen`, because you'll need `screen` inside the compute node later)
 2. Within app / compute node, create a `screen` to launch NB `jupyter-notebook` (or jupyter lab), this gives you the NB url
-3. Create another `screen` `Ctrl+a c` to setup reverse tunnel `ssh -NR 7700:localhost:7700 sug-login1` (has to be the same login node as in step 5 below. Also use your own port number)
+3. Create another `screen` `Ctrl+a c` to setup reverse tunnel `ssh -NR <port#>:localhost:<port#> sug-login1` (has to be the same login node as in step 5 below. Also use your own port number)
 4. Detach `Ctrl+a d`
-5. From your Mac, setup forward tunnel `ssh -NL 7700:localhost:7700 <username>@sug-login1.hgsc.bcm.edu` (has to be the same login node as in step 3 above)
-6. Now you can access your NB at https://localhost:7700 (use your own port number, of course). Note that you need to use **https** and a password to access your notebooks over the web.
-7. Run notebook forever for free (**!!! Warning !!! you do not see this trick from here**). After you setup everything and make sure it's up and running, you can just simply kill your job, that's it! The only thing you need to do is after you lose internet connection, you have to redo the forward tunnel from your local computer, but your work still exist and running on the compute node. (!!! Important !!! Please remember which node you launch your notebook, because in case you accidentally kill your notebook from a terminal on the notebook, you have to log back to that __specific compute node__ in order to deactivate / recycle your port id, and it's not fun to try to figure out where you've launched your notebook if you lose track)
+5. From your Mac, setup forward tunnel `ssh -NL <port#>:localhost:<port#> <username>@sug-login1.hgsc.bcm.edu` (has to be the same login node as in step 3 above)
+6. Now you can access your NB at https://localhost:<port#> (use your own port number, of course). Note that you need to use **https** and a password to access your notebooks over the web.
+7. Run notebook forever for free (**!!! Warning !!! you do not see this trick from here**). After you setup everything and make sure it's up and running, you can just simply kill your job, that's it! The only thing you need to do is after you lose internet connection, you have to redo the forward tunnel from your local computer, but your work still exist and running on the compute node. (!!! Important !!! Please remember which node you launched your notebook, because in case you accidentally kill your notebook from a terminal on the notebook, you have to log back to that __specific compute node__ in order to deactivate / recycle your port id, and it's not fun to try to figure out where you've launched your notebook if you lose track)
